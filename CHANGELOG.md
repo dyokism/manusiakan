@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0
+
+- **Anatomi Runbook & Frontmatter Baru**: Merapikan struktur `SKILL.md` dengan `Standing Invariants` afirmatif di bagian atas, kontrak penutup `<verification_contract>`, serta deskripsi `USE WHEN` ringkas bebas *negative boundary*.
+- **Tiga Mode Eksekusi**: Menambahkan aturan untuk *Pasted Text*, *File Mode* (sunting berkas di tempat tanpa merusak *frontmatter*, kode, rumus, dan sitasi), serta *Embedded Mode* saat dipanggil dari skill lain.
+- **Perluasan Audit Sintaksis & Wacana AI**: Menambahkan deteksi kalk *"di mana"* non-lokatif dan *"dalam hal"*, predikat berbelit (*berfungsi/hadir sebagai*), klausa ekor partisipial semu (*...sekaligus menggarisbawahi...*), serta penutup bergaya khotbah (*Ke depannya, diharapkan...*).
+- **Aturan Bibliografi & Wadah Teks Polos**: Mengecualikan *en dash* (`–`) pada rentang halaman daftar pustaka standar APA/IEEE serta kode ISSN, dan mencegah markah Markdown mentah ikut tersalin ke kolom teks polos (OJS, surel, pesan resmi).
+
 ## 2.1.0
 
 - **Perluasan Filter Kalk Terjemahan**: Menambahkan 7 frasa sintetis berfrekuensi tinggi ke tabel rujukan (*tapestri*, *solusi tangguh*, *interaksi dinamis*, *pemahaman yang bernuansa*, *menjembatani kesenjangan*, *membuka potensi*, dan *dari X hingga Y* di awal kalimat).

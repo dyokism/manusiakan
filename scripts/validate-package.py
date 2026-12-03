@@ -64,6 +64,9 @@ if len(package_versions) != 1:
         f"Use one package version in all files: {sorted(package_versions)}"
     )
 
+if f"version-{skill_version}-" not in README:
+    raise SystemExit(f"Update the version badge in README.md to {skill_version}")
+
 skill_files = {path.relative_to(ROOT) for path in ROOT.rglob("SKILL.md")}
 if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:
     raise SystemExit("Keep one regular SKILL.md at the repo root")
@@ -72,7 +75,7 @@ if PLUGIN.get("skills") != ["./"]:
 
 skill_description = " ".join(
     require_match(
-        re.search(r"(?m)^description: \|\n((?:  .*\n)+)", yaml_metadata + "\n"),
+        re.search(r"(?m)^description: (?:\||>-?)\n((?:  .*\n)+)", yaml_metadata + "\n"),
         "Write the SKILL.md description as an indented block",
     ).group(1).split()
 )

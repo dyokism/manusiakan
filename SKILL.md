@@ -1,39 +1,60 @@
 ---
 name: manusiakan
-description: |
-  Membersihkan dan menghapus tanda-tanda teks sintetis AI dari tulisan bahasa Indonesia secara presisi tanpa merombak gaya orisinal penulis. Trigger ketika diminta "manusiakan teks", "manusiakan draf", "hilangkan bahasa AI", "bersihkan pola AI", "remove AI writing", "rapikan gaya AI", atau mengoreksi teks yang terindikasi buatan ChatGPT/Claude/Gemini. Dilarang trigger untuk teks bahasa Inggris (gunakan sibling skill humanizer), penulisan esai dari nol, perombakan gaya sastra/kreatif non-AI, atau penulisan kode program. Anchors on tanda AI, kalk terjemahan, em dash, inflation words, negative parallelism, Wikipedia AI Cleanup, WP:AISIGNS.
+description: >-
+  Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia secara presisi tanpa merombak suara penulis. USE WHEN diminta manusiakan draf, hilangkan bahasa AI, hapus kalk terjemahan/em dash, atau poles teks LLM (.md, .txt, .tex).
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: dyokism
 ---
 
 # Manusiakan: Eliminasi Pola Teks AI (Bahasa Indonesia)
 
-## Context
+## 1. Tujuan & Standing Invariants
 
-Pembersihan tanda-tanda teks sintetis kecerdasan buatan (LLM) pada tulisan bahasa Indonesia berbasis pedoman komunitas Wikipedia (WP:AISIGNS) dan inspirasi blader/humanizer. Berprinsip bedah terukur (surgical): mengidentifikasi dan mengeliminasi klise, inflasi kosakata, dan cacat struktural khas AI tanpa memaksakan perubahan gaya orisinal, ritme artifisial, atau kosakata berat yang membebani daya cerna pembaca.
+Skill ini membersihkan jejak tulisan mesin (LLM) pada teks bahasa Indonesia dengan merujuk pedoman Wikipedia (`WP:AISIGNS`) dan `blader/humanizer`. Prinsipnya bedah terukur (*surgical de-AI*): perbaiki klise, kalk terjemahan, dan struktur kaku langsung di tempatnya supaya enak dibaca manusia tanpa mengubah suara asli penulis.
 
-## Workflow
+### Standing Invariants
 
-1. **Pindai & Identifikasi (Pass 1 - Audit)**:
-   - Pindai draf terhadap 4 kategori penanda AI:
-     - **Kata & Frasa Inflasi**: Frasa klise dan kalk terjemahan harfiah (*dalam lanskap*, *menyelami*, *memainkan peran krusial*).
-     - **Retorika Struktural**: Pembuka formulaik (*Di era digital saat ini...*, *Tidak dapat dimungkiri bahwa...*), bias kata pembuka probabilitas tinggi per model (*ChatGPT*: "Sebagai...", "Tentu,...", "Berikut...", "Dalam..."; *Claude*: "Berdasarkan...", "Dalam...", "Menurut..."; *Gemini*: "Berikut...", "Sementara...", "Ini..."; *DeepSeek*: "Berdasarkan...", "Langkah...", "Komprehensif..."), pertentangan semu (*Bukan hanya X, melainkan Y*), enumerasi triadik mekanis (*A, B, dan C* yang dipaksakan), serta penutup khotbah/retorika biner.
-     - **Tipografi & Format**: Em dash (`—`) berulang, format daftar tebal mekanis (`**Kategori:** ...`), dan bullet point artifisial pengganti paragraf naratif.
-     - **Artefak Chatbot**: Pembuka obrolan (*Tentu, berikut draf...*), penutup sopan (*Semoga bermanfaat!*), atau disclaimer model bahasa.
-2. **Bedah Terukur & De-AI (Pass 2 - Refactor)**:
-   - Terapkan intervensi moderat: ganti frasa bermasalah langsung pada tempatnya. Tulis ulang satu kalimat utuh hanya jika pola AI menyatu erat dengan struktur sintaksis kalimat tersebut.
-   - Pertahankan register, suara, alur penalaran, dan ragam kosakata asli pengguna tanpa memaksakan burstiness, ritme asimetris, atau jargon berat.
-   - Variasikan atau pangkas pembuka kalimat jika terindikasi kaku khas model LLM.
-   - Eliminasi *double hedging* berulang (*"ada kemungkinan bahwa sistem ini berpotensi dapat memberikan..."* $\rightarrow$ pangkas menjadi *"sistem ini berpotensi memberikan..."*).
-   - Ganti em dash (`—`) dan en dash (`–`) dengan koma, tanda kurung, titik dua wajar, atau pemecahan kalimat sederhana.
-   - Jika draf sudah alami dengan minim tanda AI, pertahankan teks aslinya dan hindari perombakan berlebih.
-3. **Verifikasi & Format Luaran (Pass 3 - Finalisasi)**:
-   - Jaga integritas fakta secara mutlak: dilarang menambah, mengubah, atau menghapus angka, data, nama, atau sitasi faktual.
-   - Sajikan teks hasil revisi secara utuh, bersih, dan langsung siap pakai tanpa catatan pembersihan, kecuali pengguna eksplisit memintanya.
+- **Keutuhan Fakta & Markah Teknis**: Jaga seluruh angka, tanggal, nama tokoh atau lembaga, sitasi (`[@kunci]`, `\cite{...}`, daftar pustaka), blok kode, dan rumus tetap sama persis dengan naskah asal karena suntingan bahasa tidak boleh memalsukan fakta maupun merusak sintaks dokumen.
+- **Bedah Secukupnya (*Anti-Overengineering*)**: Ganti bagian yang bermasalah langsung pada posisinya dan pertahankan gaya asli penulis tanpa memaksakan diksi arkais, *burstiness* buatan, atau perombakan kalimat besar-besaran karena kejelasan bacaan lebih penting daripada mengecoh detektor AI.
+- **Disiplin Tanda Pisah EYD V**: Gunakan koma, tanda kurung, titik dua, tanda hubung tunggal (`-`), atau titik pada prosa, tajuk, dan tabel sebagai ganti *em dash* (`—`), *en dash* (`–`), maupun tanda hubung ganda (`--`). Pertahankan *en dash* (`–`) khusus untuk rentang halaman atau angka daftar pustaka standar APA/IEEE (misal `439–467`) serta kode resmi seperti ISSN agar sitasi ilmiah tetap baku.
+- **Kesesuaian Wadah Teks Polos**: Tulis dalam paragraf biasa dan penomoran polos saat menyiapkan draf untuk kolom teks polos (formulir OJS, surel, pesan resmi) meskipun disimpan di berkas `.md`, supaya markah Markdown seperti tajuk `###`, label tebal `**Kategori:**`, dan daftar bertingkat tidak ikut tersalin mentah.
+- **Jangan Rombak Draf yang Sudah Alami**: Biarkan naskah yang sudah luwes dan bersih dari pola AI tetap utuh tanpa mengada-ada koreksi yang justru merusak tulisan asli.
+- **Luaran Bersih Tanpa Basa-basi**: Keluarkan hasil suntingan langsung tanpa sapaan pembuka, penutup sopan santun, atau catatan perubahan kecuali pengguna memintanya agar teks siap langsung dipakai.
 
-## Tabel Panduan Frasa & Kalk Terjemahan AI
+## 2. Mode Eksekusi (Invocation Modes)
+
+1. **Pasted Text (Default)**: Pengguna menempelkan teks di obrolan. Keluarkan teks bersih siap salin tanpa komentar pembuka atau penutup; tambahkan `Catatan Perubahan:` di bagian akhir hanya jika pengguna memintanya.
+2. **File Mode**: Pengguna menunjuk berkas lokal (`.md`, `.txt`, `.tex`, dsb.). Baca berkasnya, sunting bagian prosa langsung di tempat (*in-place*) tanpa menyentuh YAML *frontmatter*, blok kode, rumus matematika, maupun sitasi, lalu laporkan ringkasan singkat 1-2 kalimat di obrolan tanpa mencetak ulang isi berkas.
+3. **Embedded Mode**: Saat dipanggil oleh skill atau alur kerja lain (misalnya penyusunan dokumen atau deskripsi PR), terapkan suntingan langsung pada teks sasaran tanpa pengantar obrolan.
+
+## 3. Forward-Chaining Workflow
+
+Jalankan tiga tahap berikut pada setiap penyuntingan:
+
+- [ ] **Pass 1 - Audit Pola AI**: Pindai naskah terhadap lima kelompok penanda sintetis:
+  - **Kalk Terjemahan & Kata Lambung**: Terjemahan harfiah bahasa Inggris (*dalam lanskap*, *menyelami*, *memainkan peran krusial*, *tapestri*) serta kalk sintaksis seperti *"di mana"* non-lokatif (*where/in which*) dan *"dalam hal"* (*in terms of*).
+  - **Penghindaran Kopula & Predikat Berbelit**: Frasa birokratis pengganti kata kerja lugas (*berfungsi sebagai*, *hadir sebagai*, *bertindak selaku*, *merupakan sebuah wujud dari*).
+  - **Retorika Formulaik & Klausa Ekor Semu**: Pembuka klise (*Di era digital saat ini...*, *Tidak dapat dimungkiri bahwa...*), kata pembuka langganan tiap model (*ChatGPT*: "Sebagai...", "Tentu,...", "Berikut...", "Dalam..."; *Claude*: "Berdasarkan...", "Dalam...", "Menurut..."; *Gemini*: "Berikut...", "Sementara...", "Ini..."; *DeepSeek*: "Berdasarkan...", "Langkah...", "Komprehensif..."), pertentangan semu (*Bukan hanya X, melainkan juga Y*), daftar tiga serangkai (*A, B, dan C*) yang dipaksakan, serta ekor kalimat partisipial semu (*...sekaligus menggarisbawahi pentingnya...*, *...yang pada gilirannya mendorong...*, *...seraya memastikan...*).
+  - **Penutup Khotbah & Harapan Kosong**: Simpulan normatif di ujung tulisan (*Secara keseluruhan, dapat disimpulkan bahwa...*, *Pada akhirnya...*, *Ke depannya, diharapkan sinergi semua pihak...*).
+  - **Tipografi Mesin & Sisa Obrolan Chatbot**: Tanda pisah `—`/`–` di luar daftar pustaka, daftar vertikal berlabel tebal (`**Kategori:** ...`), poin-poin mekanis pengganti paragraf, serta basa-basi chatbot (*Tentu, berikut draf...*, *Semoga bermanfaat!*).
+- [ ] **Pass 2 - Bedah Terukur (Refactor)**:
+  - Ganti frasa bermasalah langsung di tempatnya; tulis ulang satu kalimat penuh hanya bila pola AI sudah menyatu dengan struktur kalimat tersebut.
+  - Pangkas predikat berbelit menjadi kopula lugas (*adalah*, *menjadi*) atau kata kerja aktif, dan ganti *"di mana"* non-lokatif dengan kata hubung yang pas (*tempat*, *ketika*, *yang*, titik koma, atau pecah jadi kalimat baru).
+  - Potong klausa ekor semu serta penutup bergaya khotbah; hentikan paragraf atau tulisan tepat pada argumen konkret terakhir.
+  - Ringkas tumpukan kata ragu (*double hedging*, misal *"ada kemungkinan bahwa sistem ini berpotensi dapat memberikan..."* → *"sistem ini berpotensi memberikan..."*) dan variasikan awal kalimat yang monoton.
+  - Ubah `—`, `–`, dan `--` pada prosa menjadi tanda baca wajar (kecuali rentang angka daftar pustaka/ISSN), lalu sesuaikan bentuk tulisan dengan wadah tujuannya.
+- [ ] **Pass 3 - Periksa Ulang & Serahkan**:
+  - Cocokkan kembali seluruh angka, tanggal, nama, sitasi, dan markah teknis dengan naskah asal.
+  - Serahkan hasil sesuai mode eksekusi yang aktif. Hanya jika pengguna meminta penjelasan perubahan pada *Pasted Text*, cantumkan daftar singkat di akhir teks:
+
+```text
+Catatan Perubahan:
+- [Pola yang diperbaiki/dihapus, misal: pembuka klise, kalk terjemahan, tanda pisah]
+```
+
+## 4. Tabel Panduan Frasa & Kalk Terjemahan AI
 
 | Frasa Sintetis AI | Masalah Semantis / Retoris | Pengganti Alami / Solusi |
 |---|---|---|
@@ -46,33 +67,26 @@ Pembersihan tanda-tanda teks sintetis kecerdasan buatan (LLM) pada tulisan bahas
 | `Tapestri [gagasan/budaya]` | Metafora tekstil klise (*rich tapestry*) | keberagaman, jalinan ide, perpaduan wawasan |
 | `Solusi/pendekatan yang tangguh` | Kalk kaku dari *robust* di luar konteks fisik | solusi andal, metode mantap, sistem solid |
 | `Interaksi dinamis antara X dan Y` | Kalk formulaik dari *interplay* | hubungan timbal balik, kaitan antara X dan Y |
-| `Pemahaman yang bernuansa` | Kata pengisi abstrak (*nuanced*) | pemahaman mendalam, telaah komprehensif |
+| `Pemahaman yang bernuansa` | Kata pengisi abstrak (*nuanced*) | pemahaman mendalam, telaah utuh, pembacaan cermat |
 | `Menjembatani kesenjangan...` | Metafora manajerial klise (*bridge the gap*) | mengatasi celah, menyelaraskan perbedaan |
-| `Membuka potensi dari...` | Klise promosi AI (*unlock the potential*) | mengoptimalkan, memaksimalkan manfaat |
+| `Membuka potensi dari...` | Klise promosi AI (*unlock the potential*) | menggali potensi, mengoptimalkan, memaksimalkan manfaat |
 | `Dari X hingga Y...` (di awal kalimat) | Kalk pembuka cakupan kaku (*ranging from*) | sebut langsung cakupan atau uraikan dalam kalimat |
+| `...di mana [klausa non-tempat]` | Kalk kata penghubung Inggris (*where / in which*) | `tempat` (jika lokasi), `ketika`, `yang`, atau pecah kalimat |
+| `Dalam hal [aspek]...` | Kalk preposisi kaku (*in terms of*) | dari segi, terkait, soal, pada aspek (atau sebut langsung) |
+| `Berfungsi/hadir sebagai...` | Penghindaran kopula lugas (*serves/stands as*) | adalah, menjadi, berperan sebagai, atau verba aktif langsung |
+| `...sekaligus menggarisbawahi/memastikan...` | Klausa ekor partisipial semu (*...highlighting/ensuring...*) | potong ekor klise atau jadikan kalimat terpisah jika faktual |
 | `Penting untuk dicatat bahwa...` | Tiruan subjek semu (*it is important to note that*) | perlu dicatat bahwa, patut diingat, (atau hapus frasa) |
 | `Tidak dapat dimungkiri bahwa...` | Pengisi jeda pembuka kalimat klise | sesungguhnya, nyatanya, (atau langsung ke inti argumen) |
-| `Bukan hanya X, tetapi juga Y` | Formula dikotomi kaku (*Not only X, but Y*) | sebut langsung kedua poin secara sejajar atau fokus ke klaim utama tanpa kontras semu |
+| `Bukan hanya X, tetapi juga Y` | Formula dikotomi kaku (*Not only X, but Y*) | sebut langsung kedua poin secara sejajar tanpa kontras semu |
 | `Di era [teknologi/digital] yang...` | Klise pembuka generik AI (*In today's era...*) | langsung masuk ke topik atau konteks spesifik |
+| `Ke depannya, diharapkan [sinergi/semua pihak]...` | Penutup khotbah/harapan normatif khas LLM | hapus basa-basi penutup; akhiri pada temuan konkret terakhir |
 
-## Rules
+<verification_contract>
+## 5. Verification Contract
 
-- **Integritas Fakta Mutlak**: Dilarang mengarang, mengubah, atau menghilangkan angka, data, fakta, nama tokoh/lembaga, dan sitasi dari draf asal.
-- **Anti-Overengineering**: Dilarang memaksakan kosakata arkais/berat, ritme asimetris paksa, burstiness buatan, atau de-nominalisasi kaku yang justru mengaburkan pemahaman pembaca. Prioritas utama adalah kejelasan alami.
-- **Larangan Em Dash**: Hasil akhir dilarang memuat em dash (`—`), en dash (`–`), atau double hyphen (`--`).
-- **Penanganan Teks Bersih**: Jika teks masukan sudah bagus dan minim tanda AI, jangan mencari-cari kesalahan; pertahankan draf asli.
-
-## Format Luaran
-
-Keluarkan langsung teks hasil tanpa pengantar obrolan, salam penutup, atau catatan pembersihan. Hasil akhir harus 100% teks bersih yang siap langsung disalin dan digunakan.
-
-Jika dan hanya jika pengguna secara eksplisit meminta penjelasan atau catatan perubahan (misal: "jelaskan apa yang diubah"), berikan poin ringkas di akhir teks:
-
-Catatan Perubahan:
-- [Pola yang diperbaiki/dihapus, misal: pembuka klise, kalk terjemahan, em dash]
-
-## Verification
-
-1. **Pemeriksaan Tanda Baca**: Pastikan teks bersih dari karakter `[—–]`.
-2. **Pemeriksaan Frasa AI**: Pastikan tidak ada frasa klise/kalk yang tertinggal (*dalam lanskap*, *menyelami*, *memainkan peran krusial*, dll.).
-3. **Pemeriksaan Integritas Fakta**: Bandingkan seluruh klaim faktual, angka, dan sitasi terhadap draf asal.
+Periksa seluruh syarat berikut sebelum menyerahkan hasil:
+1. **Audit Tanda Pisah**: Prosa, tajuk, dan tabel bersih dari karakter `—`, `–`, dan `--`, kecuali rentang halaman atau angka daftar pustaka standar APA/IEEE (misal `439–467`) serta kode resmi seperti ISSN.
+2. **Audit Residu Sintetis**: Teks bebas dari kalk kata maupun sintaksis (*dalam lanskap*, *menyelami*, *memainkan peran krusial*, *di mana* non-lokatif, *dalam hal*), predikat berbelit (*berfungsi/hadir sebagai*), klausa ekor semu, sisa sapaan chatbot, dan penutup bergaya khotbah.
+3. **Audit Wadah & Markah**: Pada *File Mode*, blok *frontmatter*, kode, rumus, dan sitasi tetap utuh; pada wadah teks polos (OJS, surel, pesan resmi), tidak ada markah Markdown mentah (`###`, `**Kategori:**`).
+4. **Audit Keutuhan Fakta**: Seluruh angka, tanggal, nama tokoh atau lembaga, dan sitasi sama persis dengan naskah asal tanpa tambahan karangan.
+</verification_contract>
