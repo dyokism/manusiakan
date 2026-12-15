@@ -6,7 +6,7 @@ Dokumen ini memandu agen cerdas (AI agents) dan kontributor dalam mengubah repos
 
 Manusiakan adalah *agent skill* mandiri yang ditulis dalam Markdown. Sumber kebenaran tunggal (*single source of truth*) yang dibaca oleh agen adalah `SKILL.md`. Repositori ini tidak memiliki proses kompilasi (*no build step*).
 
-Jaga portabilitas skill ini agar tetap netral dan dapat berjalan di Claude Code, Google Antigravity, OpenCode, Codex, maupun agen LLM lainnya.
+Jaga portabilitas skill ini agar tetap netral dan dapat berjalan di Gemini Web, Claude.ai, Claude Code, Google Antigravity, Cursor, Codex, OpenCode, maupun agen LLM lainnya.
 
 ## Berkas Kunci
 
@@ -17,7 +17,7 @@ Jaga portabilitas skill ini agar tetap netral dan dapat berjalan di Claude Code,
 - `.claude-plugin/marketplace.json`: Manifest marketplace agar repositori dapat dipasang via `/plugin marketplace add`.
 - `scripts/validate-package.py`: Skrip mandiri tanpa dependensi eksternal untuk memvalidasi sinkronisasi versi, format YAML, dan kuota kata.
 - `.github/workflows/validate.yml`: Workflow CI untuk memeriksa integritas paket pada setiap *pull request* dan *push* ke `main`.
-- `.github/workflows/release.yml`: Workflow rilis otomatis yang mengemas arsip bundle `manusiakan.skill` saat tag versi di-push.
+- `.github/workflows/release.yml`: Workflow rilis otomatis yang melampirkan `SKILL.md` lepas dan arsip `manusiakan.zip` saat tag versi didorong.
 
 ## Aturan Perubahan
 
@@ -69,6 +69,6 @@ git tag vX.Y.Z
 git push origin main
 git push origin vX.Y.Z
 ```
-Setelah tag `vX.Y.Z` terdorong ke GitHub, GitHub Actions di `.github/workflows/release.yml` akan berjalan otomatis untuk:
-- Mengemas berkas `manusiakan.skill` (arsip ZIP berisi `SKILL.md` dan `LICENSE`).
+Setelah tag `vX.Y.Z` didorong ke GitHub, GitHub Actions di `.github/workflows/release.yml` berjalan otomatis untuk:
+- Mengemas arsip `manusiakan.zip` berisi folder `manusiakan/` (`SKILL.md` dan `LICENSE`) untuk Claude Web/Desktop serta melampirkan berkas `SKILL.md` lepas untuk Gemini Web.
 - Membuat GitHub Release resmi `vX.Y.Z` dengan catatan rilis terlampir.

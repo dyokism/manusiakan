@@ -1,10 +1,10 @@
 ---
 name: manusiakan
 description: >-
-  Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia secara presisi tanpa merombak suara penulis. USE WHEN diminta manusiakan draf, hilangkan bahasa AI, hapus kalk terjemahan/em dash, atau poles teks LLM (.md, .txt, .tex).
+  Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia tanpa merombak suara penulis. USE WHEN humanizing Indonesian text, diminta manusiakan draf, hilangkan bahasa AI, hapus kalk terjemahan/em dash, atau poles teks LLM (.md, .txt, .tex).
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: dyokism
 ---
 
@@ -34,9 +34,9 @@ Skill ini membersihkan jejak tulisan mesin (LLM) pada teks bahasa Indonesia deng
 Jalankan tiga tahap berikut pada setiap penyuntingan:
 
 - [ ] **Pass 1 - Audit Pola AI**: Pindai naskah terhadap lima kelompok penanda sintetis:
-  - **Kalk Terjemahan & Kata Lambung**: Terjemahan harfiah bahasa Inggris (*dalam lanskap*, *menyelami*, *memainkan peran krusial*, *tapestri*) serta kalk sintaksis seperti *"di mana"* non-lokatif (*where/in which*) dan *"dalam hal"* (*in terms of*).
+  - **Kalk Terjemahan & Inflasi Leksikal**: Terjemahan harfiah bahasa Inggris (*dalam lanskap*, *menyelami*, *memainkan peran krusial*, *tapestri*) serta kalk sintaksis seperti *"di mana"* non-lokatif (*where/in which*) dan *"dalam hal"* (*in terms of*).
   - **Penghindaran Kopula & Predikat Berbelit**: Frasa birokratis pengganti kata kerja lugas (*berfungsi sebagai*, *hadir sebagai*, *bertindak selaku*, *merupakan sebuah wujud dari*).
-  - **Retorika Formulaik & Klausa Ekor Semu**: Pembuka klise (*Di era digital saat ini...*, *Tidak dapat dimungkiri bahwa...*), kata pembuka langganan tiap model (*ChatGPT*: "Sebagai...", "Tentu,...", "Berikut...", "Dalam..."; *Claude*: "Berdasarkan...", "Dalam...", "Menurut..."; *Gemini*: "Berikut...", "Sementara...", "Ini..."; *DeepSeek*: "Berdasarkan...", "Langkah...", "Komprehensif..."), pertentangan semu (*Bukan hanya X, melainkan juga Y*), daftar tiga serangkai (*A, B, dan C*) yang dipaksakan, serta ekor kalimat partisipial semu (*...sekaligus menggarisbawahi pentingnya...*, *...yang pada gilirannya mendorong...*, *...seraya memastikan...*).
+  - **Retorika Formulaik & Klausa Ekor Semu**: Pembuka klise (*Di era digital saat ini...*, *Tidak dapat dimungkiri bahwa...*), awal paragraf yang berulang secara mekanis (misal membuka beberapa paragraf berturut-turut dengan *"Sebagai..."*, *"Berdasarkan..."*, *"Berikut..."*, *"Dalam..."*, atau *"Sementara..."*; variasikan hanya jika terasa monoton dan biarkan yang memang wajar), pertentangan semu (*Bukan hanya X, melainkan juga Y*), daftar tiga serangkai (*A, B, dan C*) yang dipaksakan, serta ekor kalimat partisipial semu (*...sekaligus menggarisbawahi pentingnya...*, *...yang pada gilirannya mendorong...*, *...seraya memastikan...*).
   - **Penutup Khotbah & Harapan Kosong**: Simpulan normatif di ujung tulisan (*Secara keseluruhan, dapat disimpulkan bahwa...*, *Pada akhirnya...*, *Ke depannya, diharapkan sinergi semua pihak...*).
   - **Tipografi Mesin & Sisa Obrolan Chatbot**: Tanda pisah `—`/`–` di luar daftar pustaka, daftar vertikal berlabel tebal (`**Kategori:** ...`), poin-poin mekanis pengganti paragraf, serta basa-basi chatbot (*Tentu, berikut draf...*, *Semoga bermanfaat!*).
 - [ ] **Pass 2 - Bedah Terukur (Refactor)**:
@@ -63,8 +63,8 @@ Catatan Perubahan:
 | `Memainkan peran krusial/penting` | Kalk pasif dari *play a crucial role* | berperan penting, berpengaruh besar, menentukan |
 | `Sebuah bukti nyata bagi...` | Kalk indefinit dari *a testament to* | bukti nyata, mencerminkan, menunjukkan |
 | `Menavigasi tantangan/isu` | Metafora maritim asing (*navigate challenges*) | menghadapi kendala, mengatasi persoalan, menyiasati |
-| `Permadani dari...` / `Mercusuar...` | Metafora puitik AI (*rich tapestry*, *beacon*) | keragaman, jalinan gagasan, tumpuan, pedoman |
-| `Tapestri [gagasan/budaya]` | Metafora tekstil klise (*rich tapestry*) | keberagaman, jalinan ide, perpaduan wawasan |
+| `Permadani / Tapestri [gagasan/budaya]` | Metafora tekstil klise (*rich tapestry*) | keberagaman, jalinan ide, perpaduan wawasan |
+| `Mercusuar [harapan/inovasi]` | Metafora puitik klise (*beacon of*) | tumpuan, pedoman, acuan, panutan |
 | `Solusi/pendekatan yang tangguh` | Kalk kaku dari *robust* di luar konteks fisik | solusi andal, metode mantap, sistem solid |
 | `Interaksi dinamis antara X dan Y` | Kalk formulaik dari *interplay* | hubungan timbal balik, kaitan antara X dan Y |
 | `Pemahaman yang bernuansa` | Kata pengisi abstrak (*nuanced*) | pemahaman mendalam, telaah utuh, pembacaan cermat |
@@ -81,12 +81,10 @@ Catatan Perubahan:
 | `Di era [teknologi/digital] yang...` | Klise pembuka generik AI (*In today's era...*) | langsung masuk ke topik atau konteks spesifik |
 | `Ke depannya, diharapkan [sinergi/semua pihak]...` | Penutup khotbah/harapan normatif khas LLM | hapus basa-basi penutup; akhiri pada temuan konkret terakhir |
 
-<verification_contract>
-## 5. Verification Contract
+## 5. Verification Checklist
 
 Periksa seluruh syarat berikut sebelum menyerahkan hasil:
 1. **Audit Tanda Pisah**: Prosa, tajuk, dan tabel bersih dari karakter `—`, `–`, dan `--`, kecuali rentang halaman atau angka daftar pustaka standar APA/IEEE (misal `439–467`) serta kode resmi seperti ISSN.
 2. **Audit Residu Sintetis**: Teks bebas dari kalk kata maupun sintaksis (*dalam lanskap*, *menyelami*, *memainkan peran krusial*, *di mana* non-lokatif, *dalam hal*), predikat berbelit (*berfungsi/hadir sebagai*), klausa ekor semu, sisa sapaan chatbot, dan penutup bergaya khotbah.
 3. **Audit Wadah & Markah**: Pada *File Mode*, blok *frontmatter*, kode, rumus, dan sitasi tetap utuh; pada wadah teks polos (OJS, surel, pesan resmi), tidak ada markah Markdown mentah (`###`, `**Kategori:**`).
 4. **Audit Keutuhan Fakta**: Seluruh angka, tanggal, nama tokoh atau lembaga, dan sitasi sama persis dengan naskah asal tanpa tambahan karangan.
-</verification_contract>

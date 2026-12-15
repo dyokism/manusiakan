@@ -43,6 +43,15 @@ for unsupported_field in ("version:", "compatibility:", "allowed-tools:"):
     if re.search(rf"(?m)^{re.escape(unsupported_field)}", yaml_metadata):
         raise SystemExit(f"Remove unsupported YAML field: {unsupported_field[:-1]}")
 
+skill_name = require_match(
+    re.search(r"(?m)^name:\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*$", yaml_metadata),
+    "Use a lowercase kebab-case skill name in SKILL.md",
+).group(1)
+if skill_name != PLUGIN.get("name"):
+    raise SystemExit(
+        f"Keep SKILL.md name ({skill_name}) aligned with plugin.json ({PLUGIN.get('name')})"
+    )
+
 skill_version = require_match(
     re.search(
         r'(?m)^\s+version:\s*["\']?([0-9]+\.[0-9]+\.[0-9]+)["\']?\s*$', yaml_metadata
@@ -66,6 +75,10 @@ if len(package_versions) != 1:
 
 if f"version-{skill_version}-" not in README:
     raise SystemExit(f"Update the version badge in README.md to {skill_version}")
+
+for asset_path in re.findall(r'src="(assets/[^"]+)"', README):
+    if not (ROOT / asset_path).is_file():
+        raise SystemExit(f"Missing README asset: {asset_path}")
 
 skill_files = {path.relative_to(ROOT) for path in ROOT.rglob("SKILL.md")}
 if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:

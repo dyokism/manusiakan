@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0
+
+- **Format Rilis Siap Pakai (Gemini Web & Claude Web)**: Mengganti arsip `.skill` pada workflow rilis menjadi berkas `SKILL.md` lepas (siap unggah ke Gemini Web) dan `manusiakan.zip` berstruktur folder `manusiakan/` (sesuai syarat unggah Claude.ai dan Claude Desktop).
+- **Pembaruan `SKILL.md` & Sinkronisasi Manifest**: Mengganti blok `<verification_contract>` menjadi `## 5. Verification Checklist`, merapikan duplikasi baris *rich tapestry* pada tabel frasa, mengubah istilah "Kata Lambung" menjadi "Inflasi Leksikal", serta menyelaraskan deskripsi dan kata kunci di `.claude-plugin/plugin.json` dan `marketplace.json`.
+- **Rombak Dokumentasi & Panduan Multi-Platform**: Menambahkan banner visual SVG, diagram alur 3-pass Mermaid, contoh diff sebelum/sesudah baru, serta panduan pemasangan untuk Gemini Web, Claude.ai/Desktop, ChatGPT, Claude Code, Google Antigravity, Cursor, Codex, OpenCode, dan Windsurf.
+
 ## 2.2.0
 
 - **Anatomi Runbook & Frontmatter Baru**: Merapikan struktur `SKILL.md` dengan `Standing Invariants` afirmatif di bagian atas, kontrak penutup `<verification_contract>`, serta deskripsi `USE WHEN` ringkas bebas *negative boundary*.

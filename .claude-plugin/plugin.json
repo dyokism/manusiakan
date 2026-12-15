@@ -1,7 +1,7 @@
 {
   "name": "manusiakan",
-  "description": "Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia secara presisi tanpa merombak suara penulis.",
-  "version": "2.2.0",
+  "description": "Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia tanpa merombak suara penulis.",
+  "version": "2.3.0",
   "author": {
     "name": "dyokism",
     "url": "https://github.com/dyokism"
@@ -13,11 +13,12 @@
     "writing",
     "editing",
     "bahasa-indonesia",
-    "humanize",
+    "humanizer",
     "manusiakan",
     "prose",
-    "style",
-    "eyd"
+    "eyd",
+    "ai-writing",
+    "agent-skill"
   ],
   "skills": ["./"]
 }

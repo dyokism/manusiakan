@@ -14,12 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Package .skill bundle
+      - name: Package release assets
         run: |
-          zip -r manusiakan.skill SKILL.md LICENSE
+          mkdir -p dist/manusiakan
+          cp SKILL.md LICENSE dist/manusiakan/
+          (cd dist && zip -r ../manusiakan.zip manusiakan)
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: manusiakan.skill
+          files: |
+            SKILL.md
+            manusiakan.zip
           generate_release_notes: true

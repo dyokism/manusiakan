@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Manusiakan - Bedah presisi pola teks sintetis AI berbahasa Indonesia">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E222B" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="#111318"/>
+  <rect width="1200" height="300" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="17" fill="none" stroke="#282D38" stroke-width="2"/>
+
+  <!-- Left editorial accent bar -->
+  <rect x="64" y="62" width="4" height="176" rx="2" fill="#4ADE80"/>
+
+  <!-- Brand & tagline -->
+  <text x="92" y="96" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="2.2">AGENT SKILL · BAHASA INDONESIA · EYD V</text>
+  <text x="90" y="168" fill="#F5F3EE" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="72" font-weight="800" letter-spacing="-2">manusiakan</text>
+  <text x="92" y="210" fill="#A1A7B3" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="400">Bersihkan jejak tulisan AI tanpa merombak suara aslimu.</text>
+  <text x="92" y="242" fill="#8B93A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14">Gemini Web · Claude.ai · ChatGPT · Claude Code · Antigravity · Cursor</text>
+
+  <!-- Right editorial surgical diff card -->
+  <g transform="translate(740, 56)">
+    <rect width="396" height="188" rx="12" fill="#171A21" stroke="#2B313E" stroke-width="1.5"/>
+    <circle cx="22" cy="22" r="5" fill="#F87171"/>
+    <circle cx="40" cy="22" r="5" fill="#FBBF24"/>
+    <circle cx="58" cy="22" r="5" fill="#4ADE80"/>
+    <text x="80" y="26" fill="#7D8596" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">/manusiakan · surgical edit</text>
+    <line x1="0" y1="42" x2="396" y2="42" stroke="#262B36" stroke-width="1"/>
+
+    <!-- Removed AI line -->
+    <rect x="16" y="58" width="364" height="44" rx="6" fill="#2A1619"/>
+    <text x="28" y="76" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">- Di era digital saat ini, sistem ini</text>
+    <text x="44" y="94" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">memainkan peran krusial—secara utuh.</text>
+
+    <!-- Clean human line -->
+    <rect x="16" y="116" width="364" height="44" rx="6" fill="#12271D"/>
+    <text x="28" y="134" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">+ Sistem ini menentukan laju kerja tim</text>
+    <text x="44" y="152" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">dari hari ke hari.</text>
+  </g>
+</svg>

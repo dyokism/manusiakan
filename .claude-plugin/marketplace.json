@@ -10,17 +10,18 @@
     {
       "name": "manusiakan",
       "source": "./",
-      "description": "Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia secara presisi tanpa merombak suara penulis.",
+      "description": "Membersihkan pola teks sintetis AI pada tulisan bahasa Indonesia tanpa merombak suara penulis.",
       "license": "MIT",
       "keywords": [
         "writing",
         "editing",
         "bahasa-indonesia",
-        "humanize",
+        "humanizer",
         "manusiakan",
         "prose",
-        "style",
-        "eyd"
+        "eyd",
+        "ai-writing",
+        "agent-skill"
       ]
     }
   ]
