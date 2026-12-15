@@ -1,74 +1,50 @@
-# Panduan Agen (AGENTS.md)
+# AGENTS.md
 
-Dokumen ini memandu agen cerdas (AI agents) dan kontributor dalam mengubah repositori **Manusiakan** tanpa merusak integritas paket, prompt, maupun sinkronisasi versi.
+Guidance for AI coding agents and contributors working in **Manusiakan**.
 
-## Isi & Filosofi Repositori
+Manusiakan is a standalone Markdown agent skill for removing synthetic AI patterns from Indonesian prose. There is no build step; `SKILL.md` at the repository root is the single source of truth loaded by agents.
 
-Manusiakan adalah *agent skill* mandiri yang ditulis dalam Markdown. Sumber kebenaran tunggal (*single source of truth*) yang dibaca oleh agen adalah `SKILL.md`. Repositori ini tidak memiliki proses kompilasi (*no build step*).
+## Validation Commands
 
-Jaga portabilitas skill ini agar tetap netral dan dapat berjalan di Gemini Web, Claude.ai, Claude Code, Google Antigravity, Cursor, Codex, OpenCode, maupun agen LLM lainnya.
+Run this check after every edit before finishing:
 
-## Berkas Kunci
-
-- `SKILL.md`: Sumber kebenaran tunggal prompt dan metadata. Berisi prinsip bedah terukur (*surgical de-AI*) berbasis WP:AISIGNS, alur 3-pass (Audit, Refactor, Finalisasi), tabel kalk terjemahan AI, dan aturan anti-overengineering.
-- `README.md`: Dokumentasi publik dalam Bahasa Indonesia bergaya kasual komunitas, showcase transformasi sebelum & sesudah, tabel frasa cepat, dan panduan instalasi multi-agen.
-- `CHANGELOG.md`: Catatan rilis terstruktur dengan versi terbaru di bagian teratas.
-- `.claude-plugin/plugin.json`: Manifest plugin Claude Code yang menunjuk ke `./` (root `SKILL.md`).
-- `.claude-plugin/marketplace.json`: Manifest marketplace agar repositori dapat dipasang via `/plugin marketplace add`.
-- `scripts/validate-package.py`: Skrip mandiri tanpa dependensi eksternal untuk memvalidasi sinkronisasi versi, format YAML, dan kuota kata.
-- `.github/workflows/validate.yml`: Workflow CI untuk memeriksa integritas paket pada setiap *pull request* dan *push* ke `main`.
-- `.github/workflows/release.yml`: Workflow rilis otomatis yang melampirkan `SKILL.md` lepas dan arsip `manusiakan.zip` saat tag versi didorong.
-
-## Aturan Perubahan
-
-1. **Sinkronisasi Versi**: Versi yang sama (SemVer 3 bagian, misal `2.0.1`) **wajib** identik di:
-   - `SKILL.md` (di bawah `metadata.version`).
-   - `CHANGELOG.md` (tajuk tingkat dua pertama: `## 2.0.1`).
-   - `.claude-plugin/plugin.json` (field `"version"`).
-2. **Sinkronisasi Deskripsi**: Kalimat pertama deskripsi pada `SKILL.md` harus sama persis dengan field `description` pada `.claude-plugin/plugin.json` dan entri plugin di `.claude-plugin/marketplace.json`.
-3. **Batas Kata (*Word Budget*)**: Setiap kata di `SKILL.md` dibaca oleh model pada tiap pemanggilan. Jaga agar ukuran `SKILL.md` tetap berada di bawah **5.500 kata** (skrip validasi akan menolak jika melebihi batas ini).
-4. **Nol Halusinasi & Preservasi Fakta**: Jangan pernah menambahkan aturan yang melonggarkan verifikasi fakta, data numerik, nama tokoh/lembaga, atau kutipan draf asal.
-5. **Kaidah Bahasa**: Gunakan Bahasa Indonesia yang lugas, bernas, dan tertib ortografi EYD V pada seluruh dokumentasi maupun instruksi prompt. Hindari gaya penulisan birokratis pasif dan kata mubazir.
-
-## Alur Kerja Pembaruan Versi (Version Update Workflow)
-
-Saat menyiapkan rilis atau pembaruan versi baru (misalnya dari `2.0.0` ke `2.0.1` atau `2.1.0`), ikuti prosedur berurutan berikut:
-
-### 1. Perbarui Nomor Versi & Catatan
-1. Naikkan versi pada [SKILL.md](SKILL.md):
-   ```yaml
-   metadata:
-     version: "X.Y.Z"
-   ```
-2. Tambahkan entri rilis baru di paling atas [CHANGELOG.md](CHANGELOG.md):
-   ```markdown
-   ## X.Y.Z
-
-   - Ringkasan pembaruan pola atau perbaikan.
-   ```
-3. Perbarui `"version": "X.Y.Z"` pada [.claude-plugin/plugin.json](.claude-plugin/plugin.json).
-4. Perbarui badge versi pada [README.md](README.md):
-   ```markdown
-   [![Versi](https://img.shields.io/badge/version-X.Y.Z-green.svg)](CHANGELOG.md)
-   ```
-
-### 2. Validasi Lokal
-Jalankan skrip validasi paket sebelum melakukan commit:
 ```bash
 python3 scripts/validate-package.py
 ```
-Pastikan keluaran mencatat status valid: `Manusiakan package vX.Y.Z is valid (... words)`.
 
-### 3. Buat Tag & Publikasikan Rilis
-Setelah perubahan di-commit ke branch `main`:
-```bash
-# 1. Buat git tag baru sesuai versi
-git tag vX.Y.Z
+Expected output: `Manusiakan package vX.Y.Z is valid (... words)`.
 
-# 2. Push branch dan tag ke repositori GitHub remote
-git push origin main
-git push origin vX.Y.Z
-```
-Setelah tag `vX.Y.Z` didorong ke GitHub, GitHub Actions di `.github/workflows/release.yml` berjalan otomatis untuk:
-- Mengemas arsip `manusiakan.zip` berisi folder `manusiakan/` (`SKILL.md` dan `LICENSE`) untuk Claude Web/Desktop serta melampirkan berkas `SKILL.md` lepas untuk Gemini Web.
-- Membuat GitHub Release resmi `vX.Y.Z` dengan catatan rilis terlampir.
+## Repository Map
+
+- `SKILL.md`: Prompt rules, YAML frontmatter, 3-pass workflow (Audit, Refactor, Finalize), and Indonesian translationese table.
+- `README.md`: Public documentation in Indonesian, Before/After examples, and platform install guides.
+- `CHANGELOG.md`: Release history, newest version at the top (`## X.Y.Z`).
+- `.claude-plugin/plugin.json`: Claude Code plugin manifest pointing to `./`.
+- `.claude-plugin/marketplace.json`: Plugin marketplace manifest for `/plugin marketplace add`.
+- `assets/banner.svg`: README header banner.
+- `scripts/validate-package.py`: Zero-dependency validator for version sync, YAML frontmatter, kebab-case naming, local README assets, and word budget.
+- `.github/workflows/validate.yml`: CI checks on pull requests and pushes to `main`.
+- `.github/workflows/release.yml`: Packages `SKILL.md` and `manusiakan.zip` on version tags.
+
+## Invariants
+
+1. **Version Sync**: Keep 3-part SemVer (`X.Y.Z`) identical across:
+   - `SKILL.md` (`metadata.version`)
+   - `CHANGELOG.md` (top `## X.Y.Z` heading)
+   - `.claude-plugin/plugin.json` (`"version"`)
+   - `README.md` (version badge)
+2. **Description Sync**: The first sentence of `description` in `SKILL.md` must exactly match `description` in `.claude-plugin/plugin.json` and the plugin entry in `.claude-plugin/marketplace.json`.
+3. **Word Budget**: `SKILL.md` is loaded into model context on every invocation. Keep it under **5,500 words**.
+4. **Skill Name**: Keep `name` in `SKILL.md` lowercase kebab-case and identical to `"name"` in `.claude-plugin/plugin.json`.
+5. **Language & Fact Preservation**: Write `SKILL.md` and `README.md` in direct, natural Indonesian (EYD V) without bureaucratic phrasing or translationese. Never weaken rules that preserve facts, numbers, dates, quotes, or technical markup.
+
+## Agent Boundaries
+
+- **Always**:
+  - Run `python3 scripts/validate-package.py` after edits and confirm it exits `0`.
+  - Keep `SKILL.md` vendor-neutral so it works across Gemini Web, Claude.ai, ChatGPT, Claude Code, Google Antigravity, Cursor, Codex, and OpenCode.
+- **Ask First**:
+  - Before bumping the package version, altering the 3-pass workflow structure in `SKILL.md`, or adding new files to the repository.
+- **Never**:
+  - Add runtime scripts, network calls, or external dependencies to `SKILL.md`.
+  - Commit directly to `main`, push branches or git tags, or trigger releases. Version tagging and publishing are maintainer-only actions.
